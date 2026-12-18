@@ -16,9 +16,13 @@ mainSections = ["posts"]
     url = "/about/"
     weight = 2
   [[menu.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 3
+  [[menu.main]]
     name = "订阅"
     url = "/index.xml"
-    weight = 3
+    weight = 4
 
 [params]
   description = "写点东西"
