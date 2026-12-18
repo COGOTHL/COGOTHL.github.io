@@ -39,10 +39,14 @@ jobs:
           set +e
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/" 2>&1 | tee hugo-build.log
           code=${PIPESTATUS[0]}
-          echo "### Hugo build (exit code: $code)" >> $GITHUB_STEP_SUMMARY
-          echo '```text' >> $GITHUB_STEP_SUMMARY
-          cat hugo-build.log >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "Hugo exit code: $code"
+          echo "----- BEGIN HUGO OUTPUT -----"
+          cat hugo-build.log
+          echo "----- END HUGO OUTPUT -----"
+          while IFS= read -r line; do
+            esc=$(printf '%s' "$line" | sed -e 's/%/%25/g' -e 's/\r/%0D/g')
+            echo "::error file=hugo.toml::$esc"
+          done < hugo-build.log
           exit $code
 
       - uses: actions/upload-pages-artifact@v5
