@@ -3,13 +3,9 @@ title = "我的博客"
 theme = "nostyleplease"
 defaultContentLanguage = "zh-cn"
 languageCode = "zh-CN"
-enableGitInfo = true
 
 [params.theme_config]
   appearance = "auto"
   date_format = "2006-01-02"
   isListGroupByDate = true
   isShowFooter = true
-
-[caches.images]
-  dir = ":cacheDir/images"
