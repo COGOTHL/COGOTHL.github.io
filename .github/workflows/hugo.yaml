@@ -31,23 +31,10 @@ jobs:
 
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.127.0'
+          hugo-version: '0.135.0'
           extended: true
 
-      - name: Build with Hugo
-        run: |
-          set +e
-          hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/" 2>&1 | tee hugo-build.log
-          code=${PIPESTATUS[0]}
-          echo "Hugo exit code: $code"
-          echo "----- BEGIN HUGO OUTPUT -----"
-          cat hugo-build.log
-          echo "----- END HUGO OUTPUT -----"
-          while IFS= read -r line; do
-            esc=$(printf '%s' "$line" | sed -e 's/%/%25/g' -e 's/\r/%0D/g')
-            echo "::error file=hugo.toml::$esc"
-          done < hugo-build.log
-          exit $code
+      - run: hugo --minify --gc --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - uses: actions/upload-pages-artifact@v5
         with:
