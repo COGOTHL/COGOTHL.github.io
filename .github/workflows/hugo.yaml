@@ -34,7 +34,16 @@ jobs:
           hugo-version: '0.127.0'
           extended: true
 
-      - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Build with Hugo
+        run: |
+          set +e
+          hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/" 2>&1 | tee hugo-build.log
+          code=${PIPESTATUS[0]}
+          echo "### Hugo build (exit code: $code)" >> $GITHUB_STEP_SUMMARY
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+          cat hugo-build.log >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          exit $code
 
       - uses: actions/upload-pages-artifact@v5
         with:
