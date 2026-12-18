@@ -9,4 +9,8 @@
 {{ .Content }}
 </main>
 
+{{ with .Params.tags }}
+<p class="post-tags">标签：{{ range $i, $tag := . }}{{ if $i }} · {{ end }}<a href="{{ printf "tags/%s/" (urlquery $tag) | relURL }}">{{ $tag }}</a>{{ end }}</p>
+{{ end }}
+
 {{ partial "footer.html" . }}
