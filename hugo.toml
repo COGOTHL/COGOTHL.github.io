@@ -1,12 +1,29 @@
 baseURL = "https://COGOTHL.github.io/"
 title = "我的博客"
-theme = "nostyleplease"
+theme = "xmin"
 defaultContentLanguage = "zh-cn"
-languageCode = "zh-CN"
+locale = "zh-CN"
 buildFuture = true
+mainSections = ["posts"]
 
-[params.theme_config]
-  appearance = "auto"
-  date_format = "2006-01-02"
-  isListGroupByDate = true
-  isShowFooter = true
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "订阅"
+    url = "/index.xml"
+    weight = 3
+
+[params]
+  description = "写点东西"
+  footer = "&copy; COGOTHL {Year} | [RSS](/index.xml)"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
