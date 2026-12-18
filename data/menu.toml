@@ -1,0 +1,19 @@
+[[entries]]
+  title = "info"
+  [[entries.entries]]
+    title = "使用 hanwenguo 的 no-style-please 主题"
+  [[entries.entries]]
+    title = "theme repo"
+    url = "https://github.com/hanwenguo/hugo-theme-nostyleplease"
+
+[[entries]]
+  title = "all posts"
+  [entries.post_list]
+    limit = 5
+    show_more = true
+    show_more_text = "See archive..."
+    show_more_url = "posts"
+
+[[entries]]
+  title = "rss"
+  url = "index.xml"
