@@ -23,3 +23,13 @@ collections:
       - { label: 标签, name: tags, widget: list, required: false }
       - { label: 草稿（勾选则不发布）, name: draft, widget: boolean, default: false, required: false }
       - { label: 正文, name: body, widget: markdown }
+
+  - name: pages
+    label: 页面
+    files:
+      - name: about
+        label: 欢迎语（关于页）
+        file: /content/about.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: 内容, name: body, widget: markdown }

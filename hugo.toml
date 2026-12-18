@@ -12,8 +12,8 @@ mainSections = ["posts"]
     url = "/"
     weight = 1
   [[menu.main]]
-    name = "文章"
-    url = "/posts/"
+    name = "关于"
+    url = "/about/"
     weight = 2
   [[menu.main]]
     name = "订阅"
