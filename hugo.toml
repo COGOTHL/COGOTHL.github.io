@@ -3,6 +3,7 @@ title = "我的博客"
 theme = "nostyleplease"
 defaultContentLanguage = "zh-cn"
 languageCode = "zh-CN"
+buildFuture = true
 
 [params.theme_config]
   appearance = "auto"
