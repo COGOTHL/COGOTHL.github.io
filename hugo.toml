@@ -30,7 +30,6 @@ mainSections = ["posts"]
 
 [params]
   description = "写点东西"
-  footer = "&copy; COGOTHL {Year} | [RSS](/index.xml)"
 
 [markup]
   [markup.goldmark.renderer]
