@@ -10,4 +10,6 @@ _…好吧貌似有点多 不过是事实 : )_
 
 #### （广告位招租）
 
+_方便自己进后台 :_ _[here](cogothl.github.io/admin)_
+
 <p>这里切换背景色：<a href="#" class="theme-toggle">浅暗</a></p>
