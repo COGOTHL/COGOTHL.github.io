@@ -1,0 +1,19 @@
+{{ partial "header.html" . }}
+<main>
+<h1>{{ .Title }}</h1>
+
+<p>按标签把文章收进不同的文件夹里。</p>
+
+{{ range $tag, $taxonomy := .Site.Taxonomies.tags }}
+<div class="archive-group">
+  <h2 class="archive-folder">{{ $tag }} <span class="archive-count">({{ len $taxonomy.Pages }})</span></h2>
+  <ul class="archive-list">
+    {{ range $taxonomy.Pages }}
+    <li><span class="date">{{ .Date.Format "2006/01/02" }}</span> <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}
+</main>
+
+{{ partial "footer.html" . }}
